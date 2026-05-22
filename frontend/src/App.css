@@ -1,0 +1,19 @@
+.main-nav {
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.8);
+  border-bottom: 2px solid #ff007f;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link-home {
+  color: #00e5ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav-link-login {
+  color: #ffd700;
+  text-decoration: none;
+  font-weight: bold;
+}

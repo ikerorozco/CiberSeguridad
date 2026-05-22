@@ -1,0 +1,192 @@
+/* Contenedor principal de pantalla completa dividida */
+.split-login-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: fixed; /* Asegura que cubra todo el fondo tapando espacios vacíos */
+  top: 0;
+  left: 0;
+  background-color: #05050a;
+}
+
+/* ==========================================
+   MITAD IZQUIERDA: DISEÑO DEL VIDEO
+   ========================================== */
+.login-visual-side {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-side-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Capa oscura intermedia para que el texto sea legible */
+.login-visual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(5, 5, 10, 0.8), rgba(255, 0, 127, 0.2));
+  z-index: 2;
+}
+
+.login-visual-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 40px;
+  max-width: 80%;
+}
+
+.login-visual-content p {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   MITAD DERECHA: DISEÑO DEL FORMULARIO
+   ========================================== */
+.login-form-side {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0d0d1a 0%, #05050a 100%);
+  z-index: 3;
+}
+
+.modern-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: rgba(15, 15, 25, 0.65);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 0, 127, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  animation: cardEntrance 0.8s ease-out forwards;
+}
+
+.title-glow {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 255, 240, 0.5);
+}
+
+/* IMPLEMENTACIÓN IDEA 4: INPUTS MODERNOS */
+.modern-inputs .input-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.modern-inputs input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #ffffff !important;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Efecto focus interactivo con resplandor neón */
+.modern-inputs input:focus {
+  outline: none;
+  border-color: #ff007f;
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+  background: rgba(10, 0, 5, 0.6) !important;
+}
+
+/* Botón estilizado */
+.btn-modern-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff007f 0%, #b30059 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+}
+
+.btn-modern-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 0, 127, 0.6);
+}
+
+.btn-modern-submit:active {
+  transform: translateY(0);
+}
+
+/* Toggle del link abajo */
+.link-toggle {
+  text-align: center;
+  margin-top: 25px;
+  color: #00fff0;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.link-toggle:hover {
+  color: #ff007f;
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+}
+
+.error-message-glow {
+  margin-top: 15px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* Animación de entrada suave para la tarjeta */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajuste responsivo: si la pantalla es pequeña (móviles), se vuelve una sola columna */
+@media (max-width: 768px) {
+  .split-login-container {
+    flex-direction: column;
+    position: relative;
+    height: auto;
+    overflow: y;
+  }
+  .login-visual-side {
+    display: none; /* Oculta la parte del video en celulares para priorizar el formulario */
+  }
+  .login-form-side {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+  }
+}

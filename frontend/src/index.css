@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a0033 0%, #001133 100%);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Utilidades Globales y Tarjetas */
+.text-gold { color: #ffd700; }
+.text-cyan { color: #00e5ff; }
+.text-pink-light { color: #ffaaaa; }
+.text-center { text-align: center; }
+.text-lg { font-size: 1.2rem; }
+.mb-50 { margin-bottom: 50px; }
+.mt-15 { margin-top: 15px; }
+.mt-20 { margin-top: 20px; }
+.pt-20 { padding-top: 20px; }
+
+.block-link { display: block; text-decoration: none; }
+
+.btn-submit {
+  background-color: #ff007f;
+  color: #fff;
+  padding: 12px;
+  border-radius: 50px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.flex-item { flex: 1 1 350px; }
+
+.card-glass {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 0, 127, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.card-dark {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+}
+
+/* ==========================================
+   SISTEMA DE TEMAS DE ATMÓSFERA GLOBAL 
+   ========================================== */
+
+/* 1. Tema por Defecto o Cyberpunk (Cian Neón) */
+:root, [data-theme="Cyberpunk"] {
+  --glow-color: rgba(0, 255, 240, 0.4);
+  --accent-color: #00fff0;
+  --text-theme: #00fff0;
+}
+
+/* 2. Tema Retro Neón (Rosa / Magenta) */
+[data-theme="Retro"] {
+  --glow-color: rgba(255, 0, 127, 0.4);
+  --accent-color: #ff007f;
+  --text-theme: #ff007f;
+}
+
+/* 3. Tema Elegante Cálida (Dorado / Ámbar) */
+[data-theme="Calida"] {
+  --glow-color: rgba(255, 170, 0, 0.4);
+  --accent-color: #ffaa00;
+  --text-theme: #ffaa00;
+}
+
+/* Ejemplo de cómo usarlo en cualquier tarjeta del proyecto: */
+.card-glass, .booking-stepper-container {
+  box-shadow: 0 0 25px var(--glow-color) !important;
+  border-color: var(--accent-color) !important;
+  transition: all 0.4s ease;
+}

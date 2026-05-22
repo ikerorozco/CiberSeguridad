@@ -1,0 +1,283 @@
+.dashboard-wrapper {
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.invoice-box {
+  border: 2px solid #25D366;
+}
+
+.invoice-title {
+  color: #25D366;
+  text-align: center;
+}
+
+/* Ocultar elementos al imprimir factura */
+@media print {
+  body * { visibility: hidden; }
+  .printable-invoice, .printable-invoice * { 
+    visibility: visible; 
+    color: black !important; 
+    text-shadow: none !important;
+  }
+  .printable-invoice { 
+    position: absolute; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    background: white !important;
+    padding: 20px;
+  }
+  .no-print { display: none !important; }
+}
+
+/* ==========================================
+   IMPLEMENTACIÓN DE DISEÑO UI INTUITIVA (GRID SAAS Y COMPACT CARDS)
+   ========================================== */
+
+/* STEP 1: GRID DE CUADRÍCULA SAAS MODERNA */
+.invoice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* STEP 2: DISEÑO DE TARJETAS COMPACTAS (IDEA 3) */
+.invoice-compact-card {
+  padding: 22px;
+  border-radius: 12px;
+  background: rgba(13, 13, 26, 0.7);
+  border: 1px solid rgba(255, 0, 127, 0.2);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.invoice-compact-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 0, 127, 0.5);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.15);
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.invoice-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.invoice-date {
+  font-size: 0.8rem;
+  color: #aaa;
+  margin: 4px 0 0 0;
+}
+
+.invoice-divider-clean {
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  margin: 15px 0;
+}
+
+.sub-title-invoice {
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.invoice-details-clean p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.invoice-totals-clean {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+
+.invoice-totals-clean p {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+.invoice-totals-clean p.remaining-total {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 6px;
+  margin-top: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #00fff0;
+}
+
+/* STEP 3: BADGES DE ESTADO CON EFECTO NEÓN GLOW */
+.status-badge-modern {
+  background: rgba(5, 5, 10, 0.7) !important;
+  border-width: 1px;
+  border-style: solid;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-Pendiente { border-color: #ffaa00; color: #ffaa00; box-shadow: 0 0 8px rgba(255, 170, 0, 0.2); }
+.status-Saldado { border-color: #00e5ff; color: #00e5ff; box-shadow: 0 0 8px rgba(0, 229, 255, 0.2); }
+
+/* Botón de impresión modernizado */
+.btn-modern-view {
+  width: 100%;
+  padding: 10px;
+  background-color: #222;
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.btn-modern-view:hover {
+  background-color: #00e5ff;
+  color: black;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+@media print {
+  /* Oculta absolutamente todos los contenedores interactivos y globales */
+  body, .dashboard-wrapper, .no-print, form, button, .text-center {
+    display: none !important;
+  }
+
+  /* Forzar lienzo blanco para impresora/PDF */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Aplica estilos de aislamiento de la tarjeta */
+  .imprimir-este-recibo {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px dashed #000000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Fuerza a los textos internos a verse negros y legibles en el papel */
+  .imprimir-este-recibo *, 
+  .imprimir-este-recibo .text-cyan, 
+  .imprimir-este-recibo .text-white, 
+  .imprimir-este-recibo .text-gold {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+}
+
+@media print {
+  /* Oculta absolutamente todos los contenedores interactivos y globales */
+  body, .dashboard-wrapper, .no-print, form, button, .text-center {
+    display: none !important;
+  }
+
+  /* Forzar lienzo blanco para impresora/PDF */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Aplica estilos de aislamiento de la tarjeta */
+  .imprimir-este-recibo {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px dashed #000000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Fuerza a los textos internos a verse negros y legibles en el papel */
+  .imprimir-este-recibo *, 
+  .imprimir-este-recibo .text-cyan, 
+  .imprimir-este-recibo .text-white, 
+  .imprimir-este-recibo .text-gold {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+}
+
+/* ===================================================
+   MÓDULO DE INTERCEPCIÓN PARA IMPRESIÓN LIMPIA
+   =================================================== */
+@media print {
+  /* Ocultamos absolutamente todo el árbol de React */
+  #root, .dashboard-wrapper, div, header, footer {
+    display: none !important;
+  }
+
+  /* Forzamos que aparezca únicamente nuestra área limpia inyectada */
+  #print-window-area {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+
+  /* Estilizado del recibo clonado en papel blanco */
+  #print-window-area .printable-invoice {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: none !important;
+  }
+
+  /* Cambiar textos de colores neón a negro puro para que sean legibles al imprimir */
+  #print-window-area .text-cyan,
+  #print-window-area .text-gold,
+  #print-window-area .text-white,
+  #print-window-area .text-pink-light,
+  #print-window-area h3,
+  #print-window-area h4,
+  #print-window-area p,
+  #print-window-area span {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+
+  /* Línea divisoria visible en blanco y negro */
+  #print-window-area .invoice-divider-clean {
+    border-bottom: 1px dashed #000000 !important;
+    margin: 15px 0;
+  }
+}
